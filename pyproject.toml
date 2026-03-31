@@ -1,0 +1,27 @@
+[project]
+name = "morning-mission"
+version = "0.1.0"
+description = "Morning Mission MVP for daily calendar briefing and Android push notifications."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi",
+  "uvicorn[standard]",
+  "jinja2",
+  "pydantic-settings",
+  "requests",
+  "firebase-admin",
+  "python-multipart",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest",
+]
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = []

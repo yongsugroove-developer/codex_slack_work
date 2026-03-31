@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero-card">
+    <div>
+        <p class="eyebrow">오늘의 브리핑</p>
+        <h2 id="brief-summary">브리핑을 불러오는 중입니다.</h2>
+        <p id="brief-meta" class="muted">Google Calendar와 안드로이드 푸시를 연결하면 아침 미션을 자동으로 생성합니다.</p>
+    </div>
+    <div class="hero-actions">
+        <button id="refresh-brief-button" class="button">오늘 브리핑 새로고침</button>
+        <p id="action-message" class="muted"></p>
+    </div>
+</section>
+
+<section class="grid">
+    <article class="card">
+        <div class="card-header">
+            <h3>연결 상태</h3>
+            <span id="connection-badge" class="badge">확인 중</span>
+        </div>
+        <dl class="info-list">
+            <div>
+                <dt>캘린더</dt>
+                <dd id="connection-message">불러오는 중</dd>
+            </div>
+            <div>
+                <dt>시간대</dt>
+                <dd id="timezone-value">-</dd>
+            </div>
+            <div>
+                <dt>알림 시각</dt>
+                <dd id="notification-time-value">-</dd>
+            </div>
+        </dl>
+    </article>
+
+    <article class="card">
+        <div class="card-header">
+            <h3>중요도 규칙</h3>
+        </div>
+        <form id="rule-form" class="stack-form">
+            <label>
+                중요 키워드
+                <input id="keywords" name="keywords" type="text" placeholder="발표, 면접, 병원, 회의">
+            </label>
+            <label>
+                참석자 기준
+                <input id="attendee-threshold" name="attendeeThreshold" type="number" min="1" max="50">
+            </label>
+            <label>
+                중요도 임계값
+                <input id="score-threshold" name="scoreThreshold" type="number" min="1" max="20">
+            </label>
+            <label>
+                오전 기준 시각
+                <input id="early-hour" name="earlyHour" type="number" min="0" max="23">
+            </label>
+            <button type="submit" class="button">규칙 저장</button>
+        </form>
+    </article>
+
+    <article class="card">
+        <div class="card-header">
+            <h3>알림 설정</h3>
+        </div>
+        <form id="notification-form" class="stack-form">
+            <label>
+                아침 알림 시각
+                <input id="morning-time" name="morningTime" type="time">
+            </label>
+            <label>
+                브리핑 요약 개수
+                <input id="summary-limit" name="summaryLimit" type="number" min="1" max="10">
+            </label>
+            <button type="submit" class="button">알림 설정 저장</button>
+        </form>
+    </article>
+
+    <article class="card">
+        <div class="card-header">
+            <h3>안드로이드 토큰 등록</h3>
+        </div>
+        <form id="device-form" class="stack-form">
+            <label>
+                FCM 디바이스 토큰
+                <textarea id="device-token" name="deviceToken" rows="4" placeholder="안드로이드 앱에서 발급한 FCM 토큰"></textarea>
+            </label>
+            <button type="submit" class="button">토큰 등록</button>
+        </form>
+        <p class="muted">실서비스에서는 안드로이드 앱이 자동 등록하도록 연결합니다.</p>
+    </article>
+</section>
+
+<section class="card">
+    <div class="card-header">
+        <h3>오늘의 일정</h3>
+        <span id="event-count" class="badge">0건</span>
+    </div>
+    <div id="events-empty" class="empty-state">아직 불러온 일정이 없습니다.</div>
+    <div id="events-list" class="event-list"></div>
+</section>
+{% endblock %}
